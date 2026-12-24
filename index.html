@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="A friendly, comprehensive guide to Club Membership Manager for WordPress.">
+  <title>Club Membership Manager — The Field Guide</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #eaf0fb;
+      --muted: #aab8cf;
+      --bg: #101a2b;
+      --panel: #17243a;
+      --panel2: #1d2c44;
+      --line: #30425f;
+      --mint: #7ce6c2;
+      --yellow: #ffd166;
+      --pink: #ff91a4;
+      --blue: #9dc4ff;
+      --shadow: 0 18px 55px #050a1470;
+      --radius: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% -5%, #31507870, transparent 38rem),
+        radial-gradient(ellipse at 100% 20%, #24544a45, transparent 32rem),
+        var(--bg);
+      line-height: 1.65;
+    }
+    a { color: var(--mint); text-underline-offset: .2em; }
+    a:hover { color: #b7ffe8; }
+    button, input { font: inherit; }
+    code, kbd {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: .9em;
+    }
+    code {
+      color: #d3e4ff;
+      background: #0c1525;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: .12em .4em;
+      overflow-wrap: anywhere;
+    }
+    .shell { width: min(1200px, calc(100% - 32px)); margin: auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 750; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      color: #0d1d2c;
+      background: var(--mint);
+      font-size: 1.2rem;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(30px, 7vw, 78px);
+      border: 1px solid #7187a344;
+      border-radius: 28px;
+      background: linear-gradient(125deg, #1d2d45ed, #16253bdc 55%, #21413fdd);
+      box-shadow: var(--shadow);
+    }
+    .hero::after {
+      content: "73";
+      position: absolute;
+      right: -15px;
+      bottom: -125px;
+      color: #ffffff08;
+      font-size: clamp(15rem, 34vw, 28rem);
+      font-weight: 950;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .eyebrow {
+      color: var(--mint);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 800px;
+      margin: 10px 0 16px;
+      font-size: clamp(2.6rem, 7vw, 5.4rem);
+      line-height: .99;
+      letter-spacing: -.055em;
+    }
+    .hero p { max-width: 710px; color: #c5d1e4; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 43px;
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--ink);
+      background: #20324c;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .button.primary { border-color: var(--mint); color: #10251f; background: var(--mint); }
+    .button:hover { transform: translateY(-1px); }
+    .version-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+      padding: 5px 10px;
+      border: 1px solid #7ce6c255;
+      border-radius: 99px;
+      color: var(--mint);
+      background: #7ce6c210;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 24px; padding: 26px 0 70px; }
+    aside { align-self: start; position: sticky; top: 16px; }
+    .nav-card, .card, details, .callout {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #17243aee;
+      box-shadow: 0 8px 26px #050a1425;
+    }
+    .nav-card { padding: 16px; }
+    .nav-title { margin: 0 0 10px; color: var(--muted); font-size: .77rem; letter-spacing: .12em; text-transform: uppercase; }
+    nav a {
+      display: block;
+      margin: 2px 0;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: #c9d5e8;
+      font-size: .91rem;
+      text-decoration: none;
+    }
+    nav a:hover, nav a:focus-visible { color: var(--ink); background: var(--panel2); }
+    .search-wrap { margin-top: 14px; }
+    .search-wrap label { display: block; margin-bottom: 5px; color: var(--muted); font-size: .8rem; }
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      outline: none;
+      color: var(--ink);
+      background: #0e1929;
+    }
+    .search-wrap input:focus { border-color: var(--mint); box-shadow: 0 0 0 3px #7ce6c222; }
+    main { min-width: 0; }
+    section { scroll-margin-top: 20px; margin-bottom: 22px; }
+    .section-head { margin: 0 0 14px; }
+    h2 { margin: 0 0 5px; font-size: clamp(1.55rem, 3vw, 2.15rem); letter-spacing: -.03em; line-height: 1.2; }
+    h3 { margin: 20px 0 6px; font-size: 1.12rem; }
+    p { margin: 8px 0 12px; }
+    .section-head p, .muted { color: var(--muted); }
+    .card { padding: clamp(18px, 3vw, 28px); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .mini {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #1c2a41, #17243a);
+    }
+    .mini h3 { margin: 5px 0 6px; }
+    .mini p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .icon { font-size: 1.4rem; }
+    .steps { counter-reset: step; list-style: none; padding: 0; }
+    .steps li { position: relative; min-height: 48px; margin: 12px 0; padding-left: 48px; }
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: -1px;
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid #7ce6c255;
+      border-radius: 50%;
+      color: var(--mint);
+      background: #7ce6c211;
+      font-weight: 800;
+    }
+    .callout { padding: 16px 18px; border-left: 4px solid var(--yellow); background: #2a2a283d; }
+    .callout strong { color: var(--yellow); }
+    .callout.danger { border-left-color: var(--pink); }
+    .callout.danger strong { color: var(--pink); }
+    .callout.info { border-left-color: var(--blue); }
+    .callout.info strong { color: var(--blue); }
+    .table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 500px; }
+    th, td { padding: 11px 13px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: #c9d5e8; background: #1b2a41; font-size: .85rem; }
+    tr:last-child td { border-bottom: 0; }
+    ul.check-list { padding-left: 1.25rem; }
+    ul.check-list li { margin: 5px 0; }
+    details { margin: 9px 0; padding: 0 16px; }
+    summary { padding: 13px 0; cursor: pointer; font-weight: 750; }
+    details p, details ul { color: #c2cfe2; }
+    .code-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #0e1929; }
+    .code-row code { border: 0; background: transparent; }
+    .copy {
+      flex: 0 0 auto;
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--ink);
+      background: #1b2a41;
+      cursor: pointer;
+    }
+    .copy:hover { border-color: var(--mint); }
+    .footer { padding: 20px 0 40px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .9rem; }
+    .footer strong { color: var(--ink); }
+    .no-results { display: none; margin: 20px 0; padding: 24px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); text-align: center; }
+    .hide { display: none !important; }
+    :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; }
+      nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 20px, 1200px); }
+      .topbar { font-size: .8rem; }
+      .hero { border-radius: 20px; }
+      .grid, nav { grid-template-columns: 1fr; }
+      .layout { padding-top: 14px; }
+      .card { padding: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+    /* Match the plugin's WordPress admin navigation and card styling. */
+    :root {
+      color-scheme: light;
+      --ink: #1d2327;
+      --muted: #646970;
+      --bg: #f0f0f1;
+      --panel: #fff;
+      --panel2: #f6f7f7;
+      --line: #c3c4c7;
+      --mint: #2271b1;
+      --yellow: #8a5700;
+      --pink: #b32d2e;
+      --blue: #135e96;
+      --shadow: none;
+    }
+    body {
+      color: var(--ink);
+      background: var(--bg);
+      font-size: 14px;
+    }
+    .shell { width: 100%; margin: 0; }
+    .topbar { display: none; }
+    .layout {
+      display: block;
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 28px 32px 56px 292px;
+    }
+    aside {
+      position: fixed;
+      z-index: 20;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 264px;
+      overflow-y: auto;
+      padding: 16px 12px 24px;
+      border-right: 1px solid #dcdcde;
+      background: #fff;
+    }
+    .nav-card {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .docs-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px 18px;
+      border-bottom: 1px solid #f0f0f1;
+      color: #1d2327;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .brand-mark {
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      color: #fff;
+      background: #2271b1;
+      font-size: 11px;
+      letter-spacing: .03em;
+    }
+    .docs-brand small {
+      display: block;
+      margin-top: 3px;
+      color: #646970;
+      font-size: 11px;
+      font-weight: 400;
+    }
+    .nav-title {
+      margin: 16px 10px 5px;
+      color: #646970;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+    nav { padding-top: 0; }
+    nav a {
+      min-height: 38px;
+      margin: 2px 0;
+      padding: 8px 10px;
+      border-left: 3px solid transparent;
+      border-radius: 4px;
+      color: #3c434a;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    nav a:hover, nav a:focus-visible {
+      color: #135e96;
+      background: #f6f7f7;
+    }
+    nav a.current {
+      border-left-color: #2271b1;
+      color: #135e96;
+      background: #f0f6fc;
+      font-weight: 600;
+    }
+    .search-wrap { margin: 14px 8px 0; }
+    .search-wrap input {
+      border-color: #8c8f94;
+      border-radius: 3px;
+      color: #1d2327;
+      background: #fff;
+      font-size: 13px;
+    }
+    main { max-width: 960px; margin: 0 auto; }
+    .hero {
+      margin-bottom: 18px;
+      padding: 22px 24px;
+      border: 1px solid #c3c4c7;
+      border-radius: 4px;
+      background: #fff;
+      box-shadow: none;
+    }
+    .hero::after { display: none; }
+    .eyebrow {
+      color: #646970;
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+    h1 {
+      margin: 4px 0 8px;
+      font-size: 25px;
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+    .hero p { margin: 0; color: #50575e; font-size: 14px; }
+    .version-pill {
+      margin-top: 10px;
+      padding: 3px 8px;
+      border-color: #b8d7c2;
+      border-radius: 3px;
+      color: #176b36;
+      background: #edfaef;
+      font-size: 12px;
+    }
+    .hero-actions { margin-top: 14px; }
+    .button {
+      min-height: 34px;
+      padding: 6px 12px;
+      border-color: #8c8f94;
+      border-radius: 3px;
+      color: #1d2327;
+      background: #f6f7f7;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .button.primary {
+      border-color: #2271b1;
+      color: #fff;
+      background: #2271b1;
+    }
+    section { margin-bottom: 16px; }
+    .section-head { margin: 0 0 8px; }
+    h2 { font-size: 20px; font-weight: 500; letter-spacing: 0; }
+    h3 { margin-top: 16px; font-size: 15px; }
+    .section-head p, .muted { color: #646970; }
+    .card, .mini, details, .callout {
+      border: 1px solid #c3c4c7;
+      border-radius: 4px;
+      background: #fff;
+      box-shadow: none;
+    }
+    .card { padding: 18px 20px; }
+    .mini { padding: 14px 16px; }
+    .mini p { color: #50575e; }
+    .grid { gap: 10px; }
+    .callout {
+      border-left: 4px solid #dba617;
+      background: #fff;
+    }
+    .callout strong { color: #8a5700; }
+    .callout.danger { border-left-color: #d63638; }
+    .callout.danger strong { color: #b32d2e; }
+    .callout.info { border-left-color: #2271b1; }
+    .callout.info strong { color: #135e96; }
+    .steps li::before {
+      border-color: #b8d7c2;
+      border-radius: 50%;
+      color: #176b36;
+      background: #edfaef;
+    }
+    .table-wrap { border-radius: 4px; }
+    th { color: #1d2327; background: #f6f7f7; }
+    td { color: #1d2327; }
+    details { padding: 0 14px; }
+    details p, details ul { color: #50575e; }
+    .code-row { border-radius: 4px; background: #f6f7f7; }
+    .code-row code { color: #1d2327; }
+    code {
+      border-color: #dcdcde;
+      border-radius: 3px;
+      color: #1d2327;
+      background: #f0f0f1;
+    }
+    .copy {
+      border-radius: 3px;
+      color: #1d2327;
+      background: #fff;
+    }
+    .footer { color: #646970; }
+    .footer strong { color: #1d2327; }
+    .no-results { border-radius: 4px; }
+    @media (max-width: 782px) {
+      .layout { padding: 18px 16px 40px 224px; }
+      aside { width: 208px; padding: 12px 8px 18px; }
+      .docs-brand { padding: 8px 8px 14px; }
+    }
+    @media (max-width: 600px) {
+      .layout { padding: 14px 10px 32px; }
+      aside {
+        position: static;
+        width: auto;
+        max-height: 290px;
+        margin: 8px 10px 0;
+        padding: 8px;
+        border: 1px solid #dcdcde;
+        border-radius: 4px;
+      }
+      .docs-brand { display: none; }
+      .nav-title { display: none; }
+      nav {
+        display: flex;
+        gap: 3px;
+        overflow-x: auto;
+        padding: 0;
+      }
+      nav a { flex: 0 0 auto; min-height: 36px; }
+      .search-wrap { margin: 8px 2px 0; }
+      .hero { padding: 17px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="shell">
+    <div class="layout">
+      <aside>
+        <div class="nav-card">
+          <div class="docs-brand"><span class="brand-mark" aria-hidden="true">CMM</span><span>Club Membership Manager<small>Documentation · v1.3.18</small></span></div>
+          <p class="nav-title">Contents (the map)</p>
+          <nav aria-label="Documentation sections">
+            <a href="#quick-start">01 · Quick start</a>
+            <a href="#dashboard">02 · Dashboard tour</a>
+            <a href="#members">03 · Members &amp; status</a>
+            <a href="#types">04 · Types, prices &amp; access</a>
+            <a href="#payments">05 · Payments &amp; Stripe</a>
+            <a href="#features">06 · Club features</a>
+            <a href="#fields">07 · Sign-up fields &amp; callsigns</a>
+            <a href="#committee">08 · Committee access</a>
+            <a href="#email-import">09 · Email &amp; imports</a>
+            <a href="#shortcodes">10 · Shortcodes &amp; API</a>
+            <a href="#safety">11 · Privacy &amp; safety</a>
+            <a href="#troubleshooting">12 · Troubleshooting</a>
+            <a href="#faq">13 · Tiny FAQ</a>
+          </nav>
+          <div class="search-wrap">
+            <label for="search">Search this guide</label>
+            <input id="search" type="search" placeholder="Try “callsign” or “403”" autocomplete="off">
+          </div>
+        </div>
+      </aside>
+
+      <main id="guide">
+        <div class="hero">
+          <div class="eyebrow">Documentation · WordPress plugin</div>
+          <h1>Club Membership Manager</h1>
+          <p>Setup, memberships, payments and club features — without needing to decipher the settings screens by candlelight.</p>
+          <span class="version-pill">● Version 1.3.18</span>
+          <div class="hero-actions">
+            <a class="button primary" href="#quick-start">Quick start</a>
+            <a class="button" href="#troubleshooting">Troubleshooting</a>
+          </div>
+        </div>
+        <div class="no-results" id="no-results" role="status">No matching section. Try a shorter search — unlike a committee meeting, this box is allowed to be brief.</div>
+
+        <section id="quick-start" data-searchable>
+          <div class="section-head">
+            <h2>01 · Quick start</h2>
+            <p>Seven little steps between “we have a plugin” and “we have a club website”.</p>
+          </div>
+          <div class="card">
+            <ol class="steps">
+              <li><strong>Install and activate.</strong> In WordPress, go to <em>Plugins → Add New → Upload Plugin</em>, upload the release ZIP, then activate it. The setup wizard should appear.</li>
+              <li><strong>Tell it who you are.</strong> Set club name, contact address, currency, branding and whether new people can register.</li>
+              <li><strong>Set the membership season.</strong> Choose the shared expiry date, any late-season reduction, and the grace-period rules.</li>
+              <li><strong>Make membership types.</strong> Give each one a name, price and the permissions its members should receive.</li>
+              <li><strong>Configure payments.</strong> Start with Stripe <strong>Test</strong> mode. Add a signed webhook before expecting Stripe payments to update memberships automatically.</li>
+              <li><strong>Make the pages.</strong> The wizard can create Join and My membership pages, plus optional events, directory, Digest and For Sale / Wanted pages.</li>
+              <li><strong>Check the result.</strong> Test sign-up and restricted pages in a private browser window. Admins can see everything, so they are not a useful test visitor.</li>
+            </ol>
+            <div class="callout"><strong>Good news:</strong> wizard steps can be skipped and changed later under <em>Club Members → Settings</em>. The wizard is a helpful guide, not a binding contract witnessed by a wizard.</div>
+            <p class="muted">Requirements: WordPress 5.8 or newer and PHP 7.4 or newer. The plugin release includes a short setup/readme; this standalone guide expands on it.</p>
+          </div>
+        </section>
+
+        <section id="dashboard" data-searchable>
+          <div class="section-head">
+            <h2>02 · The dashboard tour</h2>
+            <p>Your club’s control room. Fewer blinking lights, more useful links.</p>
+          </div>
+          <div class="grid">
+            <article class="mini"><span class="icon">🧭</span><h3>Club Members</h3><p>Open the plugin’s grouped sidebar. Members, reports, settings, membership types, committee access and club-content links live here.</p></article>
+            <article class="mini"><span class="icon">👥</span><h3>Members</h3><p>Search and filter people, inspect a member record, update their details or status, review payments and email them.</p></article>
+            <article class="mini"><span class="icon">📊</span><h3>Reports</h3><p>Review membership and payment information and export payment records. Payment exports are sensitive — hand them out thoughtfully.</p></article>
+            <article class="mini"><span class="icon">⚙️</span><h3>Settings</h3><p>Settings are grouped by topic: season, grace, payments, email, sign-up, directory, events, Digest, listings, access and more.</p></article>
+          </div>
+          <p class="muted">Some modules can be disabled. Their admin links stay visible so you can find old content and settings; the module screen explains when a feature is off.</p>
+        </section>
+
+        <section id="members" data-searchable>
+          <div class="section-head">
+            <h2>03 · Members &amp; membership status</h2>
+            <p>One WordPress account, one membership record. The expiry date does most of the status arithmetic.</p>
+          </div>
+          <div class="card">
+            <h3>Member record tabs</h3>
+            <p>Open a member to find <strong>Overview, Access, Payments, Details, Email</strong> and <strong>History</strong>. From there you can change their type and dates, set permission overrides, record an offline payment, edit non-consent sign-up details and inspect their history.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Status</th><th>What it means</th><th>Access, in plain language</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Active</strong></td><td>Today is on or before the expiry date.</td><td>Permissions from their type, unless a member-specific override says otherwise.</td></tr>
+                  <tr><td><strong>Grace</strong></td><td>The expiry date passed, but the grace period has not ended.</td><td>Depends on the configured grace mode: full, limited, or none. Limited means only permissions marked OK in grace.</td></tr>
+                  <tr><td><strong>Expired</strong></td><td>The expiry date and grace window have passed.</td><td>No member permissions.</td></tr>
+                  <tr><td><strong>Pending</strong></td><td>Membership/payment needs attention, or the record has no expiry yet.</td><td>No member permissions.</td></tr>
+                  <tr><td><strong>Suspended</strong></td><td>A manager has manually paused membership.</td><td>No member permissions, even if the expiry date is in the future.</td></tr>
+                  <tr><td><strong>Cancelled</strong></td><td>A manager has marked the record cancelled.</td><td>No member permissions.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Automatic vs manual:</strong> Active, grace and expired are derived from dates. Pending, suspended and cancelled are manual states. Use “Automatic (from expiry date and grace period)” to resume date-based status.</p>
+            <div class="callout info"><strong>Permission override rule:</strong> On a member’s Access tab, “Always allow” or “Always deny” overrides the type. Explicit deny wins. A grace-period restriction can still block ordinary type permissions.</div>
+          </div>
+        </section>
+
+        <section id="types" data-searchable>
+          <div class="section-head">
+            <h2>04 · Types, prices &amp; access</h2>
+            <p>Membership types are the menu. Permissions are what’s on the plate. WordPress roles are an entirely different kitchen.</p>
+          </div>
+          <div class="card">
+            <h3>Create a type</h3>
+            <p>Go to <em>Club Members → Membership Types</em>. Set its name, join-page description, full price, optional fixed late-season price, grace override, public availability, and member permissions. Existing members can keep a type that you later make inactive.</p>
+            <h3>Season prices</h3>
+            <p>Everyone shares the configured annual end date. A new member pays the full price before the reduction date and the reduced price after it. Use the site-wide percentage, or set a fixed discounted price for a particular type. The exact dates are club policy; set them in <em>Settings → Season &amp; Pricing</em>.</p>
+            <h3>Built-in member permissions</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Permission</th><th>What it controls</th></tr></thead>
+                <tbody>
+                  <tr><td>Access members-only content</td><td>View restricted pages/posts configured to require this permission.</td></tr>
+                  <tr><td>View the member directory</td><td>Open the directory (members also choose whether to appear in it).</td></tr>
+                  <tr><td>Book events</td><td>Book places on events.</td></tr>
+                  <tr><td>Vote at meetings</td><td>An eligibility/access flag only. It does <strong>not</strong> create ballots, voting pages or vote counting.</td></tr>
+                  <tr><td>Bring guests</td><td>Add guests to an event booking where supported.</td></tr>
+                  <tr><td>Use club facilities</td><td>A permission flag for club-specific access rules.</td></tr>
+                  <tr><td>Read the latest Digest issues</td><td>Read issues configured as members-only.</td></tr>
+                  <tr><td>Post For Sale / Wanted listings</td><td>Create and manage the member’s own listings.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout danger"><strong>Not the same as a WordPress role:</strong> “Vote at meetings”, “post listings” and similar are plugin permissions. They do not grant wp-admin access. Optional WordPress roles on membership types are restricted to low-privilege roles; administrator/content-publishing roles are refused.</div>
+          </div>
+        </section>
+
+        <section id="payments" data-searchable>
+          <div class="section-head">
+            <h2>05 · Payments &amp; Stripe</h2>
+            <p>Let Stripe handle card details. Let the club handle the tea and biscuits.</p>
+          </div>
+          <div class="card">
+            <h3>Stripe setup checklist</h3>
+            <ul class="check-list">
+              <li>Choose <strong>Test</strong> mode first and add the matching test secret key.</li>
+              <li>In Stripe, create a webhook using the URL shown under the plugin’s Stripe Payments settings.</li>
+              <li>Subscribe it to <code>checkout.session.completed</code>, <code>checkout.session.async_payment_succeeded</code>, <code>checkout.session.expired</code> and <code>charge.refunded</code>.</li>
+              <li>Paste the webhook’s signing secret into the matching mode’s webhook-secret setting.</li>
+              <li>Make a test payment and check the member’s Payment history and expiry date.</li>
+              <li>Only switch to Live mode after the test journey works and the live keys/webhook are configured.</li>
+            </ul>
+            <div class="callout"><strong>Keep keys secret.</strong> Prefer <code>wp-config.php</code> constants such as <code>CMM_STRIPE_TEST_SECRET</code> and <code>CMM_STRIPE_LIVE_SECRET</code>. Never paste live keys into a public page, issue tracker, screenshot or suspiciously curious parrot.</div>
+            <h3>Offline payments</h3>
+            <p>For cash, cheque, bank transfer, card machine or other offline payments, open the member’s Payments tab and choose <strong>Record a payment</strong>. Check the suggested amount, method and membership-valid-until date before saving. Recording a payment extends membership; it is not just a note saying “money happened”.</p>
+            <h3>Automatic renewal</h3>
+            <p>Auto-renew requires Stripe. Members opt in and manage it in My membership. Card details stay with Stripe and do not touch the site. The plugin can email a heads-up and reports failed renewal attempts.</p>
+            <p class="muted">A “payment pending” state is not proof of payment. Stripe completion is confirmed from a signed webhook or by checking the session with Stripe.</p>
+          </div>
+        </section>
+
+        <section id="features" data-searchable>
+          <div class="section-head">
+            <h2>06 · Club features</h2>
+            <p>Switch on the bits your club actually uses. The rest can wait quietly in the sidebar.</p>
+          </div>
+          <div class="grid">
+            <article class="mini"><span class="icon">🗓️</span><h3>Events &amp; booking</h3><p>Create events in the admin. Put <code>[cmm_events]</code> on a page. Visitors can browse; members with “Book events” can book. Guest booking has its own “Bring guests” permission. Paid bookings use Stripe.</p></article>
+            <article class="mini"><span class="icon">📚</span><h3>Digest / magazine</h3><p>Add issues under Club Members → Digest issues. Set issue date, summary, cover and PDF. Choose how many newest issues are members-only and how older issues behave. PDF access is checked before delivery.</p></article>
+            <article class="mini"><span class="icon">🛍️</span><h3>For Sale / Wanted</h3><p>Use <code>[cmm_classifieds]</code>. Everyone can browse; eligible members can post. Listings can have prices, photos, expiry and moderation. Members can edit, relist or mark an item sold/found. Enquiries go through a form rather than exposing poster email in the listing.</p></article>
+            <article class="mini"><span class="icon">🪪</span><h3>Member directory</h3><p>Use <code>[cmm_directory]</code>. Viewing requires the directory permission. Only current members who opted in appear by default; email addresses are not displayed.</p></article>
+            <article class="mini"><span class="icon">🔒</span><h3>Restricted pages</h3><p>In the editor’s “Membership access” box choose Everyone, any current member, or a specific permission. The content restriction covers normal content, REST and feeds; page-builder raw output, manual excerpts and titles need separate care.</p></article>
+            <article class="mini"><span class="icon">📨</span><h3>Reminders</h3><p>Configure welcome, receipt, expiry, grace and auto-renew emails. Use placeholders like <code>{first_name}</code>, <code>{membership_type}</code>, <code>{expiry_date}</code> and <code>{renew_url}</code>.</p></article>
+          </div>
+        </section>
+
+        <section id="fields" data-searchable>
+          <div class="section-head">
+            <h2>07 · Sign-up fields &amp; callsigns</h2>
+            <p>Ask what you need. Don’t turn a hobby detail into a surprise public broadcast.</p>
+          </div>
+          <div class="card">
+            <p>Go to <em>Club Members → Sign-up Fields</em> and add a field such as phone, emergency contact or callsign. Choose its type and whether it appears on sign-up, is editable in My membership, or can appear in the opt-in directory.</p>
+            <h3>Ham radio callsign recipe</h3>
+            <ol>
+              <li>Label: <strong>Callsign</strong>.</li>
+              <li>Type: <strong>Short text</strong>.</li>
+              <li>Leave <strong>Required</strong> unticked unless the club genuinely requires it.</li>
+              <li>Enable sign-up and member editing if useful.</li>
+              <li>Leave directory display off unless members have agreed to share it.</li>
+            </ol>
+            <p>Managers can edit ordinary fields from the member’s Details tab. Consent records stay read-only: an agreement is a record of what the person agreed to, not a typo-correction playground.</p>
+          </div>
+        </section>
+
+        <section id="committee" data-searchable>
+          <div class="section-head">
+            <h2>08 · Committee access</h2>
+            <p>Give each person the keys to their room, not to the whole building.</p>
+          </div>
+          <div class="card">
+            <p>Under <em>Club Members → Committee Access</em>, choose an existing WordPress account, apply a starter template, then adjust the exact plugin permissions. Templates include:</p>
+            <ul class="check-list">
+              <li><strong>Membership Secretary:</strong> overview, member management and reports.</li>
+              <li><strong>Committee Member:</strong> reports.</li>
+              <li><strong>Digest Editor:</strong> Digest issues.</li>
+              <li><strong>Custom:</strong> choose any combination of overview, members, reports, events, Digest and listings.</li>
+            </ul>
+            <p>These are per-user Club Manager permissions; they do not change the person’s WordPress role. Overview includes member names/emails and recent payment details, so only grant it to people who need that sensitive information.</p>
+            <div class="callout info"><strong>Permission vocabulary:</strong> committee permissions govern admin modules (manage members/reports/events/Digest/listings). Member permissions govern what a member can do on the club site. Two different sets of keys; one very understandable reason to label things carefully.</div>
+          </div>
+        </section>
+
+        <section id="email-import" data-searchable>
+          <div class="section-head">
+            <h2>09 · Email, reminders &amp; imports</h2>
+            <p>Move people in without making the spreadsheet your new permanent club secretary.</p>
+          </div>
+          <div class="card">
+            <h3>Import members</h3>
+            <p>Use <em>Club Members → Import Members</em>. Download the template, prepare a CSV and upload it for a preview. Nothing is created until you confirm. The required column is <code>email</code>; common columns include <code>first_name</code>, <code>last_name</code>, <code>type</code>, <code>start_date</code>, <code>expiry_date</code>, <code>status</code>, <code>notes</code>, plus custom field keys such as <code>callsign</code>. Up to 5,000 rows.</p>
+            <p>Dates can be ISO (<code>2027-06-30</code>) or UK day-first (<code>30/06/2027</code>). Review the preview carefully. You can create WordPress users, choose whether to email new users a password-setup link, and decide how to handle existing members.</p>
+            <h3>Onboarding</h3>
+            <p>Imported accounts can be tracked under <em>Club Members → Onboarding</em>. “Email sent” means the mail service accepted the message; it cannot promise the recipient’s inbox received it. You can resend setup emails for incomplete accounts.</p>
+            <h3>Bulk email</h3>
+            <p>Target active, grace, expired or all membership records, or select members from the list. Messages are queued in batches. Test your wording and mail delivery before sending to the entire club. “Reply all” is not a membership feature.</p>
+          </div>
+        </section>
+
+        <section id="shortcodes" data-searchable>
+          <div class="section-head">
+            <h2>10 · Shortcodes &amp; developer hooks</h2>
+            <p>Paste a shortcode into the page content. Square brackets included; ritual chanting optional.</p>
+          </div>
+          <div class="card">
+            <div class="code-row"><code>[cmm_join]</code><button class="copy" type="button">Copy</button></div>
+            <div class="code-row"><code>[cmm_account]</code><button class="copy" type="button">Copy</button></div>
+            <div class="code-row"><code>[cmm_classifieds]</code><button class="copy" type="button">Copy</button></div>
+            <div class="code-row"><code>[cmm_events]</code><button class="copy" type="button">Copy</button></div>
+            <div class="code-row"><code>[cmm_digest]</code><button class="copy" type="button">Copy</button></div>
+            <div class="code-row"><code>[cmm_directory]</code><button class="copy" type="button">Copy</button></div>
+            <div class="code-row"><code>[cmm_restrict permission="book_events"]Members-only text[/cmm_restrict]</code><button class="copy" type="button">Copy</button></div>
+            <p>Restrict a whole page with the editor’s Membership access box, or wrap just some content with <code>[cmm_restrict]</code>. Use <code>permission="*"</code> for any current member; optional <code>type="full,junior"</code> limits access to membership type slugs.</p>
+            <h3>PHP / plugin integration</h3>
+            <p>Check a member permission with <code>CMM_Access::user_can( 'book_events', $user_id )</code> or WordPress <code>current_user_can( 'cmm_perm_book_events' )</code>.</p>
+            <p>Available actions include <code>cmm_status_changed</code>, <code>cmm_payment_applied</code>, <code>cmm_member_changed</code> and <code>cmm_payment_refunded</code>.</p>
+          </div>
+        </section>
+
+        <section id="safety" data-searchable>
+          <div class="section-head">
+            <h2>11 · Privacy, security &amp; sensible defaults</h2>
+            <p>The least exciting section is often the one that saves the most exciting week.</p>
+          </div>
+          <div class="card">
+            <ul class="check-list">
+              <li>Use Stripe test mode before live mode; configure the webhook signing secret.</li>
+              <li>Keep API keys out of source control and public settings exports. Prefer protected configuration constants.</li>
+              <li>Use HTTPS on the real site. Keep WordPress, PHP, themes and plugins updated.</li>
+              <li>Give committee users only the modules they need. Overview and payment exports contain personal/financial information.</li>
+              <li>Make directory participation opt-in and keep sensitive custom fields off the directory.</li>
+              <li>Pages with join/account/classifieds and restricted content request no-cache headers. Also exclude these pages from your page-cache plugin.</li>
+              <li>Digest PDFs are delivered after a permission check; make sure your web server does not expose protected upload files directly. The plugin adds an Apache rule; nginx needs the deny rule noted in the plugin readme.</li>
+              <li>Personal data export and erase are available through WordPress <em>Tools → Export Personal Data</em> and <em>Tools → Erase Personal Data</em>.</li>
+            </ul>
+            <div class="callout danger"><strong>Do not use the Docker demo data as real membership data.</strong> Sample accounts, test prices and sample payments are fictional. Never switch that local test setup to live payments or send its demo emails to real people.</div>
+          </div>
+        </section>
+
+        <section id="troubleshooting" data-searchable>
+          <div class="section-head">
+            <h2>12 · Troubleshooting (the calm, methodical version)</h2>
+            <p>First identify which user, which screen and which capability. Then resist the urge to make everyone an administrator.</p>
+          </div>
+          <div class="card">
+            <details open>
+              <summary>“You need a higher level of permission” on Events, Digest or Listings</summary>
+              <p>Check that the intended person has the matching committee module permission (Events, Digest or Listings). These custom post types use their own plugin capabilities. Do not solve this by assigning a broad WordPress role or by mapping their edit capabilities to a generic capability.</p>
+            </details>
+            <details>
+              <summary>Committee member cannot see Club Members</summary>
+              <p>Check that a site administrator assigned their existing WordPress account at <em>Club Members → Committee Access</em>, saved at least one permission, and selected the correct module. A membership type permission does not grant committee admin access.</p>
+            </details>
+            <details>
+              <summary>Member cannot see restricted content or book an event</summary>
+              <p>Check membership status and expiry, the type’s permission, any explicit member override, and grace settings. For a restricted page, inspect the editor’s Membership access selection. A site administrator always sees restricted content, so test with a normal account logged in or a private window logged out.</p>
+            </details>
+            <details>
+              <summary>Stripe paid, but the member still looks pending</summary>
+              <p>Verify the matching Stripe mode, endpoint URL, subscribed event types and webhook signing secret. Inspect Stripe’s webhook delivery result and the WordPress/PHP logs. Do not manually mark a real payment paid until you have checked Stripe.</p>
+            </details>
+            <details>
+              <summary>Member-only page appears in a cache or search preview</summary>
+              <p>Exclude membership pages and restricted content from full-page caching; check CDN/cache rules too. Content restrictions do not hide page titles, manually written excerpts or every page builder’s raw output.</p>
+            </details>
+            <details>
+              <summary>Digest PDF link says no / forbidden / not found</summary>
+              <p>Confirm the issue is published and its PDF is attached, check access rules and file permissions, then check server rules for <code>wp-content/uploads/cmm-digest/</code>. Apache uses an .htaccess deny rule; nginx needs an equivalent location deny rule. Do not make the PDF folder public as a shortcut.</p>
+            </details>
+            <details>
+              <summary>Login console shows a Chrome-extension warning</summary>
+              <p>A message naming <code>chrome-extension://</code> or a content script is usually from a browser extension, not the membership plugin. Try a private window with extensions disabled and inspect the actual WordPress/PHP/network error separately.</p>
+            </details>
+            <div class="callout info"><strong>Useful bug report:</strong> plugin version, WordPress/PHP versions, user’s WordPress role, committee/module permissions, exact URL/screen, exact error text, relevant server log lines, and the smallest steps that reproduce it. Remove emails, tokens, cookies and payment details first.</div>
+          </div>
+        </section>
+
+        <section id="faq" data-searchable>
+          <div class="section-head">
+            <h2>13 · Tiny FAQ, large feelings</h2>
+            <p>Answers to questions that have, quite reasonably, escaped from the settings screens.</p>
+          </div>
+          <div class="card">
+            <details>
+              <summary>Does “Vote at meetings” run an online vote?</summary>
+              <p>No. It is an access/eligibility permission flag for club rules and integrations. There is no ballot, poll, vote counter or meeting-voting interface built into the plugin.</p>
+            </details>
+            <details>
+              <summary>Can I add a callsign?</summary>
+              <p>Yes. Add an optional Short text custom field called Callsign under Sign-up Fields. Choose whether members can edit it. Keep directory visibility off unless people have agreed.</p>
+            </details>
+            <details>
+              <summary>Can I change the season or prices later?</summary>
+              <p>Yes. Change Season &amp; Pricing settings and individual membership types. Existing members’ dates remain their own records; check the impact before changing club policy mid-season.</p>
+            </details>
+            <details>
+              <summary>Does the Directory reveal member email addresses?</summary>
+              <p>No. Directory cards show opted-in member details and provide a message form; email addresses are not displayed as public contact details.</p>
+            </details>
+            <details>
+              <summary>What is the safest way to test?</summary>
+              <p>Use a local/staging WordPress install, Stripe Test mode, synthetic accounts with reserved <code>.invalid</code> email addresses, and clearly labeled sample records. Keep backups before testing imports or bulk actions.</p>
+            </details>
+            <details>
+              <summary>Is this HTML page part of the plugin ZIP?</summary>
+              <p>No. This is a separate, standalone guide. It does not change the plugin source or release ZIP.</p>
+            </details>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <p><strong>Club Membership Manager · Field Guide</strong><br>
+      A standalone guide for version 1.3.18. For club-specific rules, ask the club — the plugin cannot decide whether biscuits count as quorum.</p>
+      <a href="#top" id="back-to-top">Back to the top ↑</a>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      "use strict";
+      var search = document.getElementById("search");
+      var sections = Array.prototype.slice.call(document.querySelectorAll("[data-searchable]"));
+      var noResults = document.getElementById("no-results");
+
+      search.addEventListener("input", function () {
+        var term = search.value.trim().toLowerCase();
+        var shown = 0;
+        sections.forEach(function (section) {
+          var match = !term || section.textContent.toLowerCase().indexOf(term) !== -1;
+          section.classList.toggle("hide", !match);
+          if (match) shown += 1;
+        });
+        noResults.style.display = shown ? "none" : "block";
+      });
+
+      document.querySelectorAll(".copy").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var text = button.parentElement.querySelector("code").textContent;
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () {
+              button.textContent = "Copied!";
+              window.setTimeout(function () { button.textContent = "Copy"; }, 1300);
+            });
+          } else {
+            var field = document.createElement("textarea");
+            field.value = text;
+            field.setAttribute("readonly", "");
+            field.style.position = "fixed";
+            field.style.opacity = "0";
+            document.body.appendChild(field);
+            field.select();
+            var copied = document.execCommand("copy");
+            document.body.removeChild(field);
+            button.textContent = copied ? "Copied!" : "Copy manually";
+            window.setTimeout(function () { button.textContent = "Copy"; }, 1500);
+          }
+        });
+      });
+    }());
+  </script>
+</body>
+</html>
