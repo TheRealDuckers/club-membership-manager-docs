@@ -842,6 +842,25 @@
       var search = document.getElementById("search");
       var sections = Array.prototype.slice.call(document.querySelectorAll("[data-searchable]"));
       var noResults = document.getElementById("no-results");
+      var links = Array.prototype.slice.call(document.querySelectorAll("nav a[href^='#']"));
+
+      function updateActiveLink() {
+        var current = null;
+        sections.forEach(function (section) {
+          if (!section.classList.contains("hide") && section.getBoundingClientRect().top <= 150) {
+            current = section;
+          }
+        });
+        links.forEach(function (link) {
+          var active = current && link.getAttribute("href") === "#" + current.id;
+          link.classList.toggle("current", !!active);
+          if (active) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      }
 
       search.addEventListener("input", function () {
         var term = search.value.trim().toLowerCase();
@@ -852,7 +871,11 @@
           if (match) shown += 1;
         });
         noResults.style.display = shown ? "none" : "block";
+        updateActiveLink();
       });
+      window.addEventListener("scroll", updateActiveLink, { passive: true });
+      window.addEventListener("hashchange", updateActiveLink);
+      updateActiveLink();
 
       document.querySelectorAll(".copy").forEach(function (button) {
         button.addEventListener("click", function () {
