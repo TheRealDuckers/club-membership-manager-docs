@@ -846,11 +846,21 @@
 
       function updateActiveLink() {
         var current = null;
+        var fallback = null;
         sections.forEach(function (section) {
-          if (!section.classList.contains("hide") && section.getBoundingClientRect().top <= 150) {
-            current = section;
+          if (!section.classList.contains("hide")) {
+            var bounds = section.getBoundingClientRect();
+            if (bounds.top <= 150) {
+              fallback = section;
+              if (bounds.bottom > 150) {
+                current = section;
+              }
+            }
           }
         });
+        current = current || fallback || sections.filter(function (section) {
+          return !section.classList.contains("hide");
+        })[0] || null;
         links.forEach(function (link) {
           var active = current && link.getAttribute("href") === "#" + current.id;
           link.classList.toggle("current", !!active);
